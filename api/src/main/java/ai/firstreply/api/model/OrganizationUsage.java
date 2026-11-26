@@ -20,8 +20,8 @@ public class OrganizationUsage {
     private boolean membersWarning;
     private boolean channelsLimitReached;
     private boolean membersLimitReached;
-    /** Channels with Publishing on, counted against their own limit */
-    private int numPublishingChannels;
-    private int maxPublishingChannels;
-    private boolean publishingLimitReached;
+    /** Social media posts this calendar month (published, being published and scheduled) and the plan's limit */
+    private int numPosts;
+    private int maxPosts;
+    private boolean postsLimitReached;
 }

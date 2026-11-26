@@ -21,7 +21,8 @@ public class Organization {
     private String plan;
     private int maxChannels;
     private int maxMembers;
-    private int maxPublishingChannels;
+    /** Social media posts per calendar month: every channel a post goes to counts, every part of an X thread too */
+    private int maxPosts;
     /** Members' posts wait for a manager's approval before they are published */
     private boolean postsRequireApproval;
     private int autoCloseInactivityDays;
