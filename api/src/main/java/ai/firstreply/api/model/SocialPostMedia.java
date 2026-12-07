@@ -22,6 +22,8 @@ public class SocialPostMedia {
     private Long durationMs;
     private int position;
     private String altText;
+    /** The cover image of the post's video, not published as a file of the post */
+    private boolean cover;
     /** UPLOADING or READY */
     private String status;
     private String url;

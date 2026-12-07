@@ -31,7 +31,9 @@ built-in HTTPS enforcement, request retries, and automatic token refresh.
 - **Search** across conversations, contacts, knowledge and messages
 - **Social posts**: list, draft, schedule, edit, publish now, approve, retry a
   failed channel, delete (optionally on the platforms too); write, shorten
-  or rewrite a text with AI; media uploads, the comment threads of a post,
+  or rewrite a text with AI; media uploads and a cover image for a post's
+  video, a first comment on Facebook, Instagram, LinkedIn and YouTube (setting
+  `firstComment`, with the target's `warning` when it failed), the comment threads of a post,
   metric snapshots per post, post counts per state and publishing analytics.
   Webhooks receive
   `post.create`, `post.update` (status changes, including published and
@@ -66,7 +68,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'ai.firstreply:firstreply-api:0.3.0'
+    implementation 'ai.firstreply:firstreply-api:0.4.0'
 }
 ```
 
@@ -83,7 +85,7 @@ dependencies {
 <dependency>
     <groupId>ai.firstreply</groupId>
     <artifactId>firstreply-api</artifactId>
-    <version>0.3.0</version>
+    <version>0.4.0</version>
 </dependency>
 ```
 
@@ -93,7 +95,7 @@ dependencies {
 ./gradlew publishToMavenLocal
 ```
 
-Then depend on `ai.firstreply:firstreply-api:0.3.0` with `mavenLocal()` in
+Then depend on `ai.firstreply:firstreply-api:0.4.0` with `mavenLocal()` in
 your repositories.
 
 ## Authentication
@@ -215,6 +217,16 @@ service.updateChannel(channel.getId(), update);
 
 ### Upgrading
 
+- 0.4.0: `Organization.maxPublishingChannels` is now `maxPosts`, and
+  `OrganizationUsage` counts posts instead of publishing channels
+  (`numPosts`, `maxPosts`, `postsLimitReached` replace `numPublishingChannels`,
+  `maxPublishingChannels`, `publishingLimitReached`): the plans limit posts
+  per month. `SocialPostMedia` gained `cover` and `SocialPostTarget`
+  `firstCommentId` and `warning`, so their Lombok all-args constructors take
+  more parameters: use the no-args constructor and the setters.
+  `SocialPostMediaInput` gained `cover` and keeps its two-argument
+  constructor; `SocialPostMediaInput.cover(id)` marks a cover image. Every
+  media item is now sent with `cover`.
 - 0.3.0: `Channel` gained `publishingAuthorized` and the Threads
   (`threads*`), X (`twitter*`), TikTok (`tiktok*`), YouTube (`youtube*`),
   Google Business Profile (`googleBusiness*`), Bluesky (`bluesky*`),

@@ -26,6 +26,7 @@ import ai.firstreply.api.model.SocialAnalytics;
 import ai.firstreply.api.model.SocialPost;
 import ai.firstreply.api.model.SocialPostCreate;
 import ai.firstreply.api.model.SocialPostList;
+import ai.firstreply.api.model.SocialPostMediaInput;
 import ai.firstreply.api.model.SocialPostListParams;
 import ai.firstreply.api.model.SocialPostMetric;
 import ai.firstreply.api.model.SocialPostStatistics;
@@ -219,6 +220,27 @@ class FirstReplyServiceTest {
         assertEquals("{\"content\":\"Our new feature is live.\",\"scheduledAt\":1762765200000,\"timezone\":\"Europe/Vienna\","
                 + "\"status\":\"SCHEDULED\",\"targets\":[{\"channelId\":\"i1\"}]}", request.getBody().readUtf8());
         assertEquals("PENDING_APPROVAL", created.getStatus());
+    }
+
+    @Test
+    void sendsACoverImageAndAFirstCommentAndReadsTheWarning() throws Exception {
+        server.enqueue(new MockResponse().setBody("{\"id\":\"p2\",\"status\":\"PUBLISHED\","
+                + "\"media\":[{\"id\":\"v1\",\"cover\":false},{\"id\":\"c1\",\"cover\":true}],"
+                + "\"targets\":[{\"id\":\"t1\",\"platform\":\"YOUTUBE\",\"firstCommentId\":\"Ugx1\","
+                + "\"warning\":\"YouTube did not take the cover image.\"}]}"));
+        SocialPostCreate post = new SocialPostCreate();
+        post.setContent("Watch the launch");
+        post.setTargets(List.of(new SocialPostTargetInput("y1", null, "{\"firstComment\":\"Chapters below\"}")));
+        post.setMedia(List.of(new SocialPostMediaInput("v1", null), SocialPostMediaInput.cover("c1")));
+
+        SocialPost created = service.createPost(post);
+
+        String body = server.takeRequest().getBody().readUtf8();
+        assertTrue(body.contains("\"media\":[{\"id\":\"v1\",\"cover\":false},{\"id\":\"c1\",\"cover\":true}]"), body);
+        assertTrue(body.contains("\"settings\":\"{\\\"firstComment\\\":\\\"Chapters below\\\"}\""), body);
+        assertTrue(created.getMedia().get(1).isCover());
+        assertEquals("Ugx1", created.getTargets().get(0).getFirstCommentId());
+        assertEquals("YouTube did not take the cover image.", created.getTargets().get(0).getWarning());
     }
 
     @Test
