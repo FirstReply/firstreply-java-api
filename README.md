@@ -24,8 +24,9 @@ built-in HTTPS enforcement, request retries, and automatic token refresh.
   what a TikTok account may post
 - **Classifications**: list, create, read, update, delete with reassignment,
   impact, statistics
-- **Knowledge base**: search, create, read, update, delete; knowledge sources
-  (list, create, read, update, delete, sync, sync status)
+- **Knowledge base**: the knowledge that answers a question (ranked, whole
+  pages); search, create, read, update, delete; knowledge sources (list,
+  create, read, update, delete, sync, sync status)
 - **AI**: draft a reply for a conversation, free prompt, translate, test a
   message against the classifications
 - **Search** across conversations, contacts, knowledge and messages
@@ -68,7 +69,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'ai.firstreply:firstreply-api:0.4.0'
+    implementation 'ai.firstreply:firstreply-api:0.5.0'
 }
 ```
 
@@ -85,7 +86,7 @@ dependencies {
 <dependency>
     <groupId>ai.firstreply</groupId>
     <artifactId>firstreply-api</artifactId>
-    <version>0.4.0</version>
+    <version>0.5.0</version>
 </dependency>
 ```
 
@@ -95,7 +96,7 @@ dependencies {
 ./gradlew publishToMavenLocal
 ```
 
-Then depend on `ai.firstreply:firstreply-api:0.4.0` with `mavenLocal()` in
+Then depend on `ai.firstreply:firstreply-api:0.5.0` with `mavenLocal()` in
 your repositories.
 
 ## Authentication
@@ -159,6 +160,14 @@ service.sendMessage(stored.getId());
 
 // Search conversations, contacts, knowledge and messages at once
 SearchResult hits = service.search("from:anna@example.com refund", 10);
+
+// The knowledge that answers a question, for your own assistant: the pages
+// FirstReply's replies would use, best first (about two seconds for the ranking)
+KnowledgeRetrieveRequest question = new KnowledgeRetrieveRequest("How do I export my hours as PDF?");
+question.setLanguage("en");
+for (KnowledgeRetrievalItem page : service.retrieveKnowledge(question).getItems()) {
+    System.out.println(page.getTitle() + " " + page.getUrl() + "\n" + page.getText());
+}
 
 // Support metrics for September
 MetricsStatistics metrics = service.getMetricsStatistics(

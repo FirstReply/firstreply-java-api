@@ -12,6 +12,8 @@ import ai.firstreply.api.model.ContactImportResult;
 import ai.firstreply.api.model.Conversation;
 import ai.firstreply.api.model.ConversationList;
 import ai.firstreply.api.model.ConversationStatisticsParams;
+import ai.firstreply.api.model.KnowledgeRetrieval;
+import ai.firstreply.api.model.KnowledgeRetrieveRequest;
 import ai.firstreply.api.model.KnowledgeSourceCreate;
 import ai.firstreply.api.model.KnowledgeSourceUpdate;
 import ai.firstreply.api.model.Message;
@@ -308,6 +310,27 @@ class FirstReplyServiceTest {
                 + "\"maxLength\":20}", recorded.getBody().readUtf8());
         assertEquals("New feature, live today.", result.getText());
         assertTrue(result.isTooLong());
+    }
+
+    @Test
+    void retrievesKnowledgeForAQuestion() throws Exception {
+        server.enqueue(new MockResponse().setBody("{\"items\":[{\"id\":\"k1\",\"knowledgeSourceId\":\"s1\","
+                + "\"title\":\"Shipping\",\"text\":\"We ship to Austria in four days.\","
+                + "\"url\":\"https://example.com/shipping\",\"pageType\":\"faq\",\"relevance\":3}]}"));
+        KnowledgeRetrieveRequest request = new KnowledgeRetrieveRequest("How long does shipping to Austria take?");
+        request.setLanguage("en");
+        request.setLimit(3);
+
+        KnowledgeRetrieval result = service.retrieveKnowledge(request);
+
+        RecordedRequest recorded = server.takeRequest();
+        assertEquals("POST", recorded.getMethod());
+        assertEquals("/v1/organizations/org1/knowledge/retrieve", recorded.getPath());
+        assertEquals("{\"query\":\"How long does shipping to Austria take?\",\"language\":\"en\",\"limit\":3}",
+                recorded.getBody().readUtf8());
+        assertEquals("k1", result.getItems().get(0).getId());
+        assertEquals("https://example.com/shipping", result.getItems().get(0).getUrl());
+        assertEquals(3, result.getItems().get(0).getRelevance());
     }
 
     @Test

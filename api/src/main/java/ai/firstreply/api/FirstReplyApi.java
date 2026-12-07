@@ -395,6 +395,11 @@ public interface FirstReplyApi {
             @Path("organizationId") String organizationId,
             @Body KnowledgeListParams params);
 
+    @POST("/v1/organizations/{organizationId}/knowledge/retrieve")
+    Single<KnowledgeRetrieval> retrieveKnowledge(
+            @Path("organizationId") String organizationId,
+            @Body KnowledgeRetrieveRequest request);
+
     @GET("/v1/organizations/{organizationId}/knowledge/{id}")
     Single<KnowledgeEntry> getKnowledge(
             @Path("organizationId") String organizationId,

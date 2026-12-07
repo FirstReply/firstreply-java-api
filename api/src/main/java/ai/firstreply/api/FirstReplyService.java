@@ -511,6 +511,16 @@ public class FirstReplyService {
         return execute(api.searchKnowledge(this.organizationId, params));
     }
 
+    /**
+     * The knowledge that answers a question, best first, found the way FirstReply's own replies
+     * find it: semantic and keyword search, ranked by a model, the best hits widened to their
+     * page. The ranking takes about two seconds; {@code rerank} false skips it. An organization
+     * can make 1000 of these requests an hour.
+     */
+    public KnowledgeRetrieval retrieveKnowledge(KnowledgeRetrieveRequest request) {
+        return execute(api.retrieveKnowledge(this.organizationId, request));
+    }
+
     public KnowledgeEntry getKnowledge(String knowledgeId) {
         return execute(api.getKnowledge(this.organizationId, knowledgeId));
     }
