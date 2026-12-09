@@ -23,7 +23,10 @@ public class ChannelCreate {
     private String commentMode;
     /** Social accounts: the AI may answer comments publicly on its own instead of drafting */
     private Boolean commentAutoReply;
+    /** IMAP server, also the SMTP server unless emailSmtpHost is set */
     private String emailHost;
+    /** SMTP server when it differs from emailHost */
+    private String emailSmtpHost;
     /** SMTP port */
     private Integer emailPort;
     private Integer emailPortImap;

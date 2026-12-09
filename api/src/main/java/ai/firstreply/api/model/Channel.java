@@ -17,7 +17,10 @@ public class Channel {
     private boolean healthy;
     private String type;
     private String name;
+    /** IMAP server, also the SMTP server unless emailSmtpHost is set */
     private String emailHost;
+    /** SMTP server when it differs from emailHost */
+    private String emailSmtpHost;
     private Integer emailPort;
     private Integer emailPortImap;
     private String emailUsername;
