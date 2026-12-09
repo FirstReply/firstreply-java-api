@@ -13,6 +13,10 @@ public interface WebhookEventType {
     String CONVERSATION_UPDATE = "conversation.update";
     String CONVERSATION_DELETE = "conversation.delete";
     String CONVERSATION_REASSIGN = "conversation.reassign";
+    /** Next to {@link #CONVERSATION_UPDATE} when a conversation is closed. */
+    String CONVERSATION_CLOSE = "conversation.close";
+    /** Next to {@link #CONVERSATION_UPDATE} when a closed conversation is open again. */
+    String CONVERSATION_REOPEN = "conversation.reopen";
 
     String MESSAGE_CREATE = "message.create";
     String MESSAGE_UPDATE = "message.update";
@@ -58,6 +62,7 @@ public interface WebhookEventType {
     String ORGANIZATION_UPDATE = "organization.update";
 
     String MEMBER_ADD = "member.add";
+    String MEMBER_UPDATE = "member.update";
     String MEMBER_REMOVE = "member.remove";
 
     /** Sent by {@code testWebhook}. */
