@@ -69,7 +69,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'ai.firstreply:firstreply-api:0.5.0'
+    implementation 'ai.firstreply:firstreply-api:0.5.1'
 }
 ```
 
@@ -86,7 +86,7 @@ dependencies {
 <dependency>
     <groupId>ai.firstreply</groupId>
     <artifactId>firstreply-api</artifactId>
-    <version>0.5.0</version>
+    <version>0.5.1</version>
 </dependency>
 ```
 
@@ -96,7 +96,7 @@ dependencies {
 ./gradlew publishToMavenLocal
 ```
 
-Then depend on `ai.firstreply:firstreply-api:0.5.0` with `mavenLocal()` in
+Then depend on `ai.firstreply:firstreply-api:0.5.1` with `mavenLocal()` in
 your repositories.
 
 ## Authentication
