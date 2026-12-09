@@ -9,10 +9,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class KnowledgeSourceSyncStatus {
     private String status;
-    /** Local date-time as the API serializes it (a JSON array or string). */
-    private Object lastSyncTime;
-    /** Local date-time as the API serializes it (a JSON array or string). */
-    private Object nextSyncTime;
+    /** Epoch millis of the last sync, null before the first. */
+    private Long lastSyncTimestamp;
+    /** Epoch millis of the next scheduled sync, null when syncing is off. */
+    private Long nextSyncTimestamp;
     private String message;
     private Integer documentsProcessed;
     private Integer documentsTotal;
